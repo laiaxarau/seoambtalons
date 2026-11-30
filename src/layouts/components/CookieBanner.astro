@@ -1,5 +1,68 @@
 ---
-// No té props, tot el logic és client-side
+const currentPath = Astro.url.pathname;
+const normalized = currentPath.replace(/\/$/, "") || "/";
+
+const locale =
+  normalized.startsWith("/en") ? "en"
+  : normalized.startsWith("/es") ? "es"
+  : "ca";
+
+const strings = {
+  ca: {
+    sectionLabel: "Cookies",
+    bannerText: "Fem servir cookies pròpies i de tercers per analitzar el tràfic i millorar la teva experiència. Pots acceptar-les totes o gestionar les teves preferències.",
+    moreInfo: "Més informació",
+    configure: "Configurar",
+    reject: "Rebutjar",
+    acceptAll: "Acceptar totes",
+    manageTitle: "Gestiona les teves preferències",
+    necessary: "Necessàries",
+    necessaryDesc: "Imprescindibles per al funcionament del lloc web. No es poden desactivar.",
+    analytics: "Analítiques",
+    analyticsDesc: "Ens ajuden a entendre com uses el web. Fem servir Google Analytics.",
+    marketing: "Màrqueting",
+    marketingDesc: "Permeten mostrar contingut i anuncis rellevants per a tu.",
+    save: "Desar preferències",
+    ariaLabel: "Avís de cookies",
+  },
+  es: {
+    sectionLabel: "Cookies",
+    bannerText: "Usamos cookies propias y de terceros para analizar el tráfico y mejorar tu experiencia. Puedes aceptarlas todas o gestionar tus preferencias.",
+    moreInfo: "Más información",
+    configure: "Configurar",
+    reject: "Rechazar",
+    acceptAll: "Aceptar todas",
+    manageTitle: "Gestiona tus preferencias",
+    necessary: "Necesarias",
+    necessaryDesc: "Imprescindibles para el funcionamiento del sitio web. No se pueden desactivar.",
+    analytics: "Analíticas",
+    analyticsDesc: "Nos ayudan a entender cómo usas la web. Usamos Google Analytics.",
+    marketing: "Marketing",
+    marketingDesc: "Permiten mostrar contenido y anuncios relevantes para ti.",
+    save: "Guardar preferencias",
+    ariaLabel: "Aviso de cookies",
+  },
+  en: {
+    sectionLabel: "Cookies",
+    bannerText: "We use our own and third-party cookies to analyze traffic and improve your experience. You can accept all or manage your preferences.",
+    moreInfo: "More information",
+    configure: "Settings",
+    reject: "Reject",
+    acceptAll: "Accept all",
+    manageTitle: "Manage your preferences",
+    necessary: "Necessary",
+    necessaryDesc: "Essential for the website to function. Cannot be disabled.",
+    analytics: "Analytics",
+    analyticsDesc: "Help us understand how you use the website. We use Google Analytics.",
+    marketing: "Marketing",
+    marketingDesc: "Allow us to show relevant content and ads for you.",
+    save: "Save preferences",
+    ariaLabel: "Cookie notice",
+  },
+} as const;
+
+const t = strings[locale];
+const cookiePolicyHref = "/politica-de-cookies";
 ---
 
 <div
@@ -7,7 +70,7 @@
   class="fixed bottom-0 left-0 right-0 z-50 translate-y-full transition-transform
          duration-500 ease-out"
   role="dialog"
-  aria-label="Avís de cookies"
+  aria-label={t.ariaLabel}
 >
   <div
     class="bg-dark-sand border-t border-white/8 px-8 lg:px-16 py-6
@@ -16,52 +79,54 @@
   >
     <!-- Text -->
     <div class="flex-1 max-w-2xl">
-      <p class="text-xs uppercase tracking-[0.18em] text-coral mb-1">Cookies</p>
+      <p class="text-xs uppercase tracking-[0.18em] text-coral mb-1">{t.sectionLabel}</p>
       <p class="text-sand text-sm font-light leading-relaxed">
-        Fem servir cookies pròpies i de tercers per analitzar el tràfic i
-        millorar la teva experiència. Pots acceptar-les totes o gestionar les
-        teves preferències. href="/politica-de-cookies" class="text-offwhite
-        underline underline-offset-2 hover:text-coral transition-colors
-        duration-200 ml-1" > Més informació
+        {t.bannerText}
+        <a
+          href={cookiePolicyHref}
+          class="text-offwhite underline underline-offset-2 hover:text-coral transition-colors duration-200 ml-1"
+        >
+          {t.moreInfo}
+        </a>
       </p>
     </div>
-  </div>
 
-  <!-- Accions -->
-  <div class="flex items-center gap-3 shrink-0">
-    <button
-      id="cookie-settings"
-      class="text-sand text-xs uppercase tracking-widest border-b border-sand/40
+    <!-- Accions -->
+    <div class="flex items-center gap-3 shrink-0">
+      <button
+        id="cookie-settings"
+        class="text-sand text-xs uppercase tracking-widest border-b border-sand/40
                pb-0.5 hover:text-offwhite hover:border-offwhite transition-colors
                duration-200"
-    >
-      Configurar
-    </button>
-    <button
-      id="cookie-reject"
-      class="text-sand text-xs uppercase tracking-widest px-5 py-2.5
+      >
+        {t.configure}
+      </button>
+      <button
+        id="cookie-reject"
+        class="text-sand text-xs uppercase tracking-widest px-5 py-2.5
                border border-white/10 hover:border-white/30 hover:text-offwhite
                transition-colors duration-200"
-    >
-      Rebutjar
-    </button>
-    <button
-      id="cookie-accept"
-      class="bg-coral text-offwhite text-xs uppercase tracking-widest
+      >
+        {t.reject}
+      </button>
+      <button
+        id="cookie-accept"
+        class="bg-coral text-offwhite text-xs uppercase tracking-widest
                px-5 py-2.5 hover:bg-coral-light transition-colors duration-200"
-    >
-      Acceptar totes
-    </button>
+      >
+        {t.acceptAll}
+      </button>
+    </div>
   </div>
 </div>
 
 <!-- Panel de configuració (ocult per defecte) -->
 <div
   id="cookie-settings-panel"
-  class="hidden bg-black border-t border-white/5 px-8 lg:px-16 py-8"
+  class="hidden fixed bottom-0 left-0 right-0 z-50 bg-black border-t border-white/5 px-8 lg:px-16 py-8"
 >
   <p class="text-xs uppercase tracking-[0.18em] text-coral mb-6">
-    Gestiona les teves preferències
+    {t.manageTitle}
   </p>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -70,10 +135,9 @@
       class="flex items-start justify-between gap-4 p-4 border border-white/8"
     >
       <div>
-        <p class="text-offwhite text-sm font-medium mb-1">Necessàries</p>
+        <p class="text-offwhite text-sm font-medium mb-1">{t.necessary}</p>
         <p class="text-sand text-xs font-light leading-relaxed">
-          Imprescindibles per al funcionament del lloc web. No es poden
-          desactivar.
+          {t.necessaryDesc}
         </p>
       </div>
       <div class="shrink-0 mt-0.5">
@@ -91,9 +155,9 @@
       class="flex items-start justify-between gap-4 p-4 border border-white/8"
     >
       <div>
-        <p class="text-offwhite text-sm font-medium mb-1">Analítiques</p>
+        <p class="text-offwhite text-sm font-medium mb-1">{t.analytics}</p>
         <p class="text-sand text-xs font-light leading-relaxed">
-          Ens ajuden a entendre com uses el web. Fem servir Google Analytics.
+          {t.analyticsDesc}
         </p>
       </div>
       <button
@@ -116,9 +180,9 @@
       class="flex items-start justify-between gap-4 p-4 border border-white/8"
     >
       <div>
-        <p class="text-offwhite text-sm font-medium mb-1">Màrqueting</p>
+        <p class="text-offwhite text-sm font-medium mb-1">{t.marketing}</p>
         <p class="text-sand text-xs font-light leading-relaxed">
-          Permeten mostrar contingut i anuncis rellevants per a tu.
+          {t.marketingDesc}
         </p>
       </div>
       <button
@@ -142,22 +206,22 @@
     class="bg-coral text-offwhite text-xs uppercase tracking-widest
              px-6 py-3 hover:bg-coral-light transition-colors duration-200"
   >
-    Desar preferències
+    {t.save}
   </button>
 </div>
 
 <script>
-  const COOKIE_KEY = "sat_cookies"; // sat = seoambtalons
+  const COOKIE_KEY = "sat_cookies";
 
   const banner = document.getElementById("cookie-banner");
   const settingsPanel = document.getElementById("cookie-settings-panel");
   const btnAccept = document.getElementById("cookie-accept");
   const btnReject = document.getElementById("cookie-reject");
   const btnSettings = document.getElementById("cookie-settings");
+  const btnSave = document.getElementById("cookie-save");
   const toggleAnalytics = document.getElementById("toggle-analytics");
   const toggleMarketing = document.getElementById("toggle-marketing");
 
-  // Helpers
   function setCookie(value: string) {
     const expires = new Date();
     expires.setFullYear(expires.getFullYear() + 1);
@@ -176,6 +240,7 @@
   function hideBanner() {
     banner?.classList.add("translate-y-full");
     banner?.classList.remove("translate-y-0");
+    settingsPanel?.classList.add("hidden");
   }
 
   function showBanner() {
@@ -203,26 +268,39 @@
     setTimeout(showBanner, 800);
   }
 
-  // Acceptar totes
   btnAccept?.addEventListener("click", () => {
     setCookie("all");
     hideBanner();
   });
 
-  // Rebutjar totes (només necessàries)
   btnReject?.addEventListener("click", () => {
     setCookie("necessary");
     hideBanner();
   });
 
-  // Obrir panel de configuració
   btnSettings?.addEventListener("click", () => {
     settingsPanel?.classList.toggle("hidden");
   });
 
-  // Reobert des de qualsevol lloc
+  btnSave?.addEventListener("click", () => {
+    const analytics = toggleAnalytics?.getAttribute("aria-checked") === "true";
+    const marketing = toggleMarketing?.getAttribute("aria-checked") === "true";
+    setCookie(JSON.stringify({ necessary: true, analytics, marketing }));
+    hideBanner();
+  });
+
+  toggleAnalytics?.addEventListener("click", () => {
+    const current = toggleAnalytics.getAttribute("aria-checked") === "true";
+    setToggle(toggleAnalytics, !current);
+  });
+
+  toggleMarketing?.addEventListener("click", () => {
+    const current = toggleMarketing.getAttribute("aria-checked") === "true";
+    setToggle(toggleMarketing, !current);
+  });
+
+  // Reobert des de qualsevol lloc (botó del footer)
   window.addEventListener("open-cookies", () => {
-    // Reseteja els toggles segons la cookie guardada
     const saved = getCookie();
     if (saved && saved !== "all" && saved !== "necessary") {
       try {
@@ -231,8 +309,6 @@
         setToggle(toggleMarketing, prefs.marketing ?? false);
       } catch {}
     }
-
-    // Obre directament el panel de configuració
     settingsPanel?.classList.remove("hidden");
     showBanner();
   });

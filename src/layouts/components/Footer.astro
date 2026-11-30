@@ -1,7 +1,82 @@
 ---
-import { services, company, legal } from "../../data/footer";
+const currentPath = Astro.url.pathname;
+const normalized = currentPath.replace(/\/$/, "") || "/";
+
+const locale =
+  normalized.startsWith("/en") ? "en"
+  : normalized.startsWith("/es") ? "es"
+  : "ca";
 
 const year = new Date().getFullYear();
+
+// Contingut per locale
+const footerData = {
+  ca: {
+    tagline: "SEO estratègic per a dones emprenedores que volen créixer a Google sense perdre el seu estil.",
+    servicesTitle: "Serveis",
+    companyTitle: "Empresa",
+    contactTitle: "Contacte",
+    company: [
+      { label: "Sobre mi", href: "/sobre-mi" },
+      { label: "Treballa amb mi", href: "/treballa-amb-mi" },
+      { label: "Contacte", href: "/contacte" },
+    ],
+    legal: [
+      { label: "Avís legal", href: "/avis-legal" },
+      { label: "Política de privacitat", href: "/politica-privacitat" },
+      { label: "Política de cookies", href: "/politica-de-cookies" },
+    ],
+    copyright: `© ${year} seoambtalons.cat — Tots els drets reservats`,
+    manageCookies: "Gestionar cookies",
+  },
+  es: {
+    tagline: "SEO estratégico para mujeres emprendedoras que quieren crecer en Google sin perder su estilo.",
+    servicesTitle: "Servicios",
+    companyTitle: "Empresa",
+    contactTitle: "Contacto",
+    company: [
+      { label: "Sobre mí", href: "/es/sobre-mi" },
+      { label: "Trabaja conmigo", href: "/es/trabaja-conmigo" },
+      { label: "Contacto", href: "/es/contacto" },
+    ],
+    legal: [
+      { label: "Aviso legal", href: "/avis-legal" },
+      { label: "Política de privacidad", href: "/politica-privacitat" },
+      { label: "Política de cookies", href: "/politica-de-cookies" },
+    ],
+    copyright: `© ${year} seoambtalons.cat — Todos los derechos reservados`,
+    manageCookies: "Gestionar cookies",
+  },
+  en: {
+    tagline: "Strategic SEO for women entrepreneurs who want to grow on Google without losing their style.",
+    servicesTitle: "Services",
+    companyTitle: "Company",
+    contactTitle: "Contact",
+    company: [
+      { label: "About me", href: "/en/about" },
+      { label: "Work with me", href: "/en/work-with-me" },
+      { label: "Contact", href: "/en/contact" },
+    ],
+    legal: [
+      { label: "Legal notice", href: "/avis-legal" },
+      { label: "Privacy policy", href: "/politica-privacitat" },
+      { label: "Cookie policy", href: "/politica-de-cookies" },
+    ],
+    copyright: `© ${year} seoambtalons.cat — All rights reserved`,
+    manageCookies: "Manage cookies",
+  },
+} as const;
+
+const services = [
+  { label: locale === "en" ? "SEO Audit" : locale === "es" ? "Auditoría SEO" : "Auditoria SEO" },
+  { label: locale === "en" ? "Local SEO" : "SEO Local" },
+  { label: locale === "en" ? "Technical SEO" : locale === "es" ? "SEO Técnico" : "SEO Tècnic" },
+  { label: locale === "en" ? "Content Strategy" : locale === "es" ? "Estrategia de contenidos" : "Estratègia continguts" },
+  { label: locale === "en" ? "Link Building" : "Link Building" },
+  { label: locale === "en" ? "E-commerce SEO" : "SEO E-commerce" },
+];
+
+const { tagline, servicesTitle, companyTitle, contactTitle, company, legal, copyright, manageCookies } = footerData[locale];
 ---
 
 <footer class="border-t border-white/8 bg-dark-sand">
@@ -12,40 +87,18 @@ const year = new Date().getFullYear();
   >
     <!-- Marca -->
     <div class="lg:col-span-1">
-      <a href="/" class="font-display text-xl tracking-wide text-offwhite">
+      <a href={locale === "ca" ? "/" : `/${locale}/`} class="font-display text-xl tracking-wide text-offwhite">
         SEO<span class="text-coral">amb</span>Talons
       </a>
       <p class="mt-4 text-sand text-sm font-light leading-relaxed max-w-xs">
-        SEO estratègic per a dones emprenedores que volen créixer a Google sense
-        perdre el seu estil.
+        {tagline}
       </p>
-      <!-- Xarxes -->
-      <!-- <div class="flex gap-4 mt-6">
-        {
-          social.map(({ icon, href, ariaLabel, label }) => (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener"
-              class="text-sand hover:text-coral transition-colors duration-200 text-sm
-                    uppercase tracking-widest"
-              aria-label={ariaLabel}
-            >
-              {icon ? (
-                <img class="w-5 h-5" src={icon.src} alt={label} />
-              ) : (
-                label
-              )}
-            </a>
-          ))
-        }
-      </div> -->
     </div>
 
     <!-- Serveis -->
     <div>
       <h3 class="text-xs uppercase tracking-[0.18em] text-coral mb-5">
-        Serveis
+        {servicesTitle}
       </h3>
       <ul class="flex flex-col gap-3">
         {
@@ -54,13 +107,7 @@ const year = new Date().getFullYear();
               class="text-sand text-sm font-light hover:text-offwhite
                      transition-colors duration-200"
             >
-              {/* <a
-                href={href}
-                class="text-sand text-sm font-light hover:text-offwhite
-                     transition-colors duration-200"
-              > */}
               {label}
-              {/* </a> */}
             </li>
           ))
         }
@@ -70,7 +117,7 @@ const year = new Date().getFullYear();
     <!-- Empresa -->
     <div>
       <h3 class="text-xs uppercase tracking-[0.18em] text-coral mb-5">
-        Empresa
+        {companyTitle}
       </h3>
       <ul class="flex flex-col gap-3">
         {
@@ -89,10 +136,10 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <!-- Contacte + Newsletter -->
+    <!-- Contacte -->
     <div>
       <h3 class="text-xs uppercase tracking-[0.18em] text-coral mb-5">
-        Contacte
+        {contactTitle}
       </h3>
       <a
         href="mailto:info@seoambtalons.cat"
@@ -106,58 +153,18 @@ const year = new Date().getFullYear();
         class="text-sand text-sm font-light hover:text-coral
                transition-colors duration-200 block mb-6"
       >
-        615 084 681</a
-      >
-      <br />
-
-      <!-- <p class="text-xs uppercase tracking-widest text-coral mb-3">
-        Newsletter
-      </p>
-      <form class="flex gap-2" action="/api/newsletter" method="POST">
-        <input
-          type="email"
-          name="email"
-          placeholder="el@teumail.cat"
-          required
-          class="flex-1 bg-white/5 border border-white/10 text-offwhite
-                 text-sm px-4 py-2.5 placeholder:text-sand/50
-                 focus:outline-none focus:border-coral transition-colors duration-200"
-        />
-        <button
-          type="submit"
-          class="bg-coral text-offwhite text-xs px-4 py-2.5 uppercase
-                 tracking-widest hover:bg-coral-light transition-colors duration-200"
-        >
-          →
-        </button>
-      </form> -->
+        615 084 681
+      </a>
     </div>
   </div>
 
-  <!-- Bottom
-  <div class="px-8 lg:px-16 py-6 border-t border-white/5
-              flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p class="text-sand text-xs">
-      © {year} seoambtalons.cat — Tots els drets reservats
-    </p>
-    <div class="flex gap-6">
-      {legal.map(({ label, href }) => (
-        <a
-          href={href}
-          class="text-sand/60 text-xs hover:text-sand transition-colors duration-200"
-        >
-          {label}
-        </a>
-      ))}
-    </div>
-  </div> -->
   <!-- Bottom -->
   <div
     class="px-8 lg:px-16 py-6 border-t border-white/5
             flex flex-col sm:flex-row items-center justify-between gap-4"
   >
     <p class="text-sand text-xs">
-      © {year} seoambtalons.cat — Tots els drets reservats
+      {copyright}
     </p>
     <div class="flex gap-6 items-center">
       {
@@ -171,13 +178,13 @@ const year = new Date().getFullYear();
         ))
       }
 
-      <!-- Botó cookies — dispara event global -->
+      <!-- Botó cookies -->
       <button
         id="open-cookie-settings"
         class="text-sand/60 text-xs hover:text-sand transition-colors duration-200
              cursor-pointer"
       >
-        Gestionar cookies
+        {manageCookies}
       </button>
     </div>
   </div>

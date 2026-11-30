@@ -1,8 +1,64 @@
 ---
-import { navigationConfig } from "../../config/navigation";
+import { getActiveAlternates } from "../../config/i18n";
 
-const { main: navLinks } = navigationConfig;
 const currentPath = Astro.url.pathname;
+const normalized = currentPath.replace(/\/$/, "") || "/";
+
+// Detectar locale
+const locale =
+  normalized.startsWith("/en") ? "en"
+  : normalized.startsWith("/es") ? "es"
+  : "ca";
+
+// Contingut per locale
+const navData = {
+  ca: {
+    logoHref: "/",
+    links: [
+      { label: "Inici", href: "/" },
+      { label: "Sobre mi", href: "/sobre-mi" },
+      { label: "Treballa amb mi", href: "/treballa-amb-mi" },
+    ],
+    cta: { label: "Parlem", href: "/contacte" },
+    menuAriaLabel: "Obrir menú",
+  },
+  es: {
+    logoHref: "/es/",
+    links: [
+      { label: "Inicio", href: "/es/" },
+      { label: "Sobre mí", href: "/es/sobre-mi" },
+      { label: "Trabaja conmigo", href: "/es/trabaja-conmigo" },
+    ],
+    cta: { label: "Hablemos", href: "/es/contacto" },
+    menuAriaLabel: "Abrir menú",
+  },
+  en: {
+    logoHref: "/en/",
+    links: [
+      { label: "Home", href: "/en/" },
+      { label: "About", href: "/en/about" },
+      { label: "Work with me", href: "/en/work-with-me" },
+    ],
+    cta: { label: "Let's talk", href: "/en/contact" },
+    menuAriaLabel: "Open menu",
+  },
+} as const;
+
+const { logoHref, links, cta, menuAriaLabel } = navData[locale];
+
+// Selector d'idioma — obtenim les alternates de la pàgina actual
+const alternates = getActiveAlternates(normalized) ?? [];
+
+// Mapa locale → etiqueta i URL alternativa
+const localeLabels: Record<string, string> = { ca: "CA", es: "ES", en: "EN" };
+const localeOrder = ["ca", "es", "en"];
+
+// Si no hi ha alternates (p.ex. pàgines legals sense traducció), mostrem
+// únicament el locale actual sense links
+const switcherItems = localeOrder.map((loc) => {
+  const alt = alternates.find((a) => a.locale === loc);
+  return { loc, label: localeLabels[loc], href: alt?.href ?? null, isCurrent: loc === locale };
+});
 ---
 
 <header
@@ -11,45 +67,66 @@ const currentPath = Astro.url.pathname;
          px-8 lg:px-16 py-5 transition-all duration-300"
 >
   <!-- Logo -->
-  <a href="/" class="font-display text-lg tracking-wide text-offwhite">
+  <a href={logoHref} class="font-display text-lg tracking-wide text-offwhite">
     SEO<span class="text-coral">amb</span>Talons
   </a>
 
   <!-- Links desktop -->
   <nav class="hidden lg:flex items-center gap-10">
     {
-      navLinks.map(({ label, href }) => (
-        <a
-          href={href}
-          class:list={[
-            "text-xs uppercase tracking-widest transition-colors duration-200",
-            currentPath.startsWith(href)
-              ? "text-offwhite"
-              : "text-sand hover:text-offwhite",
-          ]}
-        >
-          {label}
-        </a>
-      ))
+      links.map(({ label, href }) => {
+        const isHome = href === "/" || href === "/es/" || href === "/en/";
+        const isActive = isHome
+          ? normalized === href.replace(/\/$/, "") || normalized === href
+          : normalized.startsWith(href);
+        return (
+          <a
+            href={href}
+            class:list={[
+              "text-xs uppercase tracking-widest transition-colors duration-200",
+              isActive ? "text-offwhite" : "text-sand hover:text-offwhite",
+            ]}
+          >
+            {label}
+          </a>
+        );
+      })
     }
   </nav>
 
-  <!-- CTA + hamburger -->
-  <div
-    class="text-xs uppercase tracking-widest transition-colors duration-200 flex items-center gap-4"
-  >
-    <!-- <a
-      href="/contacte"
-      class="hidden lg:inline-block btn-primary !py-2.5 !px-6"
-    >
-      Parlem
-    </a> -->
+  <!-- Selector idioma + hamburger -->
+  <div class="flex items-center gap-5">
+    <!-- Selector d'idioma -->
+    <div class="hidden lg:flex items-center gap-2 text-xs uppercase tracking-widest">
+      {
+        switcherItems.map(({ loc, label, href, isCurrent }, i) => (
+          <>
+            {isCurrent ? (
+              <span class="text-coral font-medium">{label}</span>
+            ) : href ? (
+              <a
+                href={href}
+                class="text-sand/50 hover:text-sand transition-colors duration-200"
+                hreflang={loc}
+              >
+                {label}
+              </a>
+            ) : (
+              <span class="text-sand/30">{label}</span>
+            )}
+            {i < switcherItems.length - 1 && (
+              <span class="text-white/15">·</span>
+            )}
+          </>
+        ))
+      }
+    </div>
 
     <!-- Hamburger mòbil -->
     <button
       id="menu-toggle"
       class="lg:hidden flex flex-col gap-1.5 p-2"
-      aria-label="Obrir menú"
+      aria-label={menuAriaLabel}
     >
       <span
         class="hamburger-line block w-6 h-px bg-offwhite transition-all duration-300"
@@ -72,7 +149,7 @@ const currentPath = Astro.url.pathname;
          duration-500 lg:hidden"
 >
   {
-    navLinks.map(({ label, href }) => (
+    links.map(({ label, href }) => (
       <a
         href={href}
         class="font-display text-3xl italic text-offwhite hover:text-coral
@@ -82,7 +159,33 @@ const currentPath = Astro.url.pathname;
       </a>
     ))
   }
-  <a href="/contacte" class="btn-primary mt-4">Parlem</a>
+  <a href={cta.href} class="btn-primary mt-4">{cta.label}</a>
+
+  <!-- Selector idioma mòbil -->
+  <div class="flex items-center gap-3 text-xs uppercase tracking-widest mt-2">
+    {
+      switcherItems.map(({ loc, label, href, isCurrent }, i) => (
+        <>
+          {isCurrent ? (
+            <span class="text-coral font-medium">{label}</span>
+          ) : href ? (
+            <a
+              href={href}
+              class="text-sand/50 hover:text-sand transition-colors duration-200"
+              hreflang={loc}
+            >
+              {label}
+            </a>
+          ) : (
+            <span class="text-sand/30">{label}</span>
+          )}
+          {i < switcherItems.length - 1 && (
+            <span class="text-white/15">·</span>
+          )}
+        </>
+      ))
+    }
+  </div>
 </div>
 
 <script>
