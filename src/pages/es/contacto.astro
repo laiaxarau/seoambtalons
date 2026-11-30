@@ -1,0 +1,19 @@
+---
+// Pàgina de contacte en castellà — /es/contacto
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactHero from "../../components/contact/ContactHero.astro";
+import ContactForm from "../../components/contact/ContactForm.astro";
+import ContactPageSchema from "../../components/seo/ContactPageSchema.astro";
+import { contactHeroEs, contactFormEs } from "../../data/es/contact";
+---
+
+<BaseLayout
+  lang="es"
+  title="Contacto — Laia | SEO amb Talons"
+  description="Contáctame para hablar de tu proyecto SEO. Consultoría estratégica para mujeres emprendedoras que quieren crecer en Google."
+  canonical="https://seoambtalons.cat/es/contacto"
+>
+  <ContactPageSchema slot="head" />
+  <ContactHero {...contactHeroEs} />
+  <ContactForm {...contactFormEs} />
+</BaseLayout>
