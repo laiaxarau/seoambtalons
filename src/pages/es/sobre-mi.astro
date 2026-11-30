@@ -1,0 +1,43 @@
+---
+// Pàgina Sobre mi en castellà — /es/sobre-mi
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeroSection from "../../components/about/HeroSection.astro";
+import StatsSection from "../../components/about/StatsSection.astro";
+import IntroSection from "../../components/about/IntroSection.astro";
+import TimelineSection from "../../components/about/TimelineSection.astro";
+import ValorsSection from "../../components/about/ValorsSection.astro";
+import BiciSection from "../../components/about/BiciSection.astro";
+import CtaSection from "../../components/about/CtaSection.astro";
+import PersonSchema from "../../components/seo/PersonSchema.astro";
+
+import {
+  aboutHeroEs,
+  aboutStatsEs,
+  aboutIntroEs,
+  aboutTimelineSectionEs,
+  aboutTimelineEs,
+  aboutValorsSectionEs,
+  aboutValoresEs,
+  aboutBiciEs,
+  aboutFinalCtaEs,
+} from "../../data/es/about";
+---
+
+<BaseLayout
+  lang="es"
+  title="Sobre mí — Laia | SEO amb Talons"
+  description="Soy Laia, consultora SEO desde 2016. Te cuento por qué me dedico al SEO, por qué trabajo especialmente con mujeres emprendedoras y cómo es mi manera de hacer las cosas."
+  canonical="https://seoambtalons.cat/es/sobre-mi"
+>
+  <HeroSection {...aboutHeroEs} />
+  <StatsSection stats={aboutStatsEs} />
+  <div class="h-px bg-white/10 max-w-3xl mx-auto"></div>
+  <IntroSection {...aboutIntroEs} />
+  <TimelineSection {...aboutTimelineSectionEs} items={aboutTimelineEs} />
+  <div class="h-px bg-white/10 max-w-3xl mx-auto"></div>
+  <ValorsSection {...aboutValorsSectionEs} valors={aboutValoresEs} />
+  <BiciSection {...aboutBiciEs} />
+  <CtaSection {...aboutFinalCtaEs} />
+
+  <PersonSchema slot="head" />
+</BaseLayout>
