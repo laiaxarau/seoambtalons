@@ -1,0 +1,50 @@
+---
+// Work with me page in English — /en/work-with-me
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceSchema from "../../components/seo/ServiceSchema.astro";
+import FAQSchema from "../../components/seo/FAQSchema.astro";
+import CtaSection from "../../components/treballa-amb-mi/CtaSection.astro";
+import FaqSection from "../../components/treballa-amb-mi/FaqSection.astro";
+import FormatsSection from "../../components/treballa-amb-mi/FormatsSection.astro";
+import ForWhoSection from "../../components/treballa-amb-mi/ForWhoSection.astro";
+import HeroSection from "../../components/treballa-amb-mi/HeroSection.astro";
+import PainSection from "../../components/treballa-amb-mi/PainSection.astro";
+import PricingSection from "../../components/treballa-amb-mi/PricingSection.astro";
+import ProcessSection from "../../components/treballa-amb-mi/ProcessSection.astro";
+
+import {
+  treballaHeroEn,
+  treballaFaqEn,
+  treballaFinalCtaEn,
+  treballaFormatsEn,
+  treballaForWhoEn,
+  treballaPainEn,
+  treballaPricingEn,
+  treballaProcessEn,
+} from "../../data/en/treballa-amb-mi";
+---
+
+<BaseLayout
+  lang="en"
+  title="Work with me"
+  description="Choose how you want to work on your business SEO. Strategy session, pack, monthly service. Formats designed for women entrepreneurs."
+  canonical="https://seoambtalons.cat/en/work-with-me"
+>
+  <HeroSection {...treballaHeroEn} />
+  <PainSection {...treballaPainEn} />
+  <FormatsSection
+    header={treballaFormatsEn.header}
+    formats={treballaFormatsEn.formats}
+  />
+  <ProcessSection
+    header={treballaProcessEn.header}
+    steps={treballaProcessEn.steps}
+  />
+  <ForWhoSection {...treballaForWhoEn} />
+  <PricingSection {...treballaPricingEn} />
+  <FaqSection header={treballaFaqEn.header} items={treballaFaqEn.items} />
+  <CtaSection {...treballaFinalCtaEn} />
+
+  <ServiceSchema slot="head" />
+  <FAQSchema slot="head" items={treballaFaqEn.items} />
+</BaseLayout>
