@@ -1,0 +1,43 @@
+---
+// About page in English — /en/about
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeroSection from "../../components/about/HeroSection.astro";
+import StatsSection from "../../components/about/StatsSection.astro";
+import IntroSection from "../../components/about/IntroSection.astro";
+import TimelineSection from "../../components/about/TimelineSection.astro";
+import ValorsSection from "../../components/about/ValorsSection.astro";
+import BiciSection from "../../components/about/BiciSection.astro";
+import CtaSection from "../../components/about/CtaSection.astro";
+import PersonSchema from "../../components/seo/PersonSchema.astro";
+
+import {
+  aboutHeroEn,
+  aboutStatsEn,
+  aboutIntroEn,
+  aboutTimelineSectionEn,
+  aboutTimelineEn,
+  aboutValorsSectionEn,
+  aboutValoresEn,
+  aboutBiciEn,
+  aboutFinalCtaEn,
+} from "../../data/en/about";
+---
+
+<BaseLayout
+  lang="en"
+  title="About — Laia | SEO amb Talons"
+  description="I'm Laia, an SEO consultant since 2016. Here's why I do SEO, why I work especially with women entrepreneurs, and what my way of working looks like."
+  canonical="https://seoambtalons.cat/en/about"
+>
+  <HeroSection {...aboutHeroEn} />
+  <StatsSection stats={aboutStatsEn} />
+  <div class="h-px bg-white/10 max-w-3xl mx-auto"></div>
+  <IntroSection {...aboutIntroEn} />
+  <TimelineSection {...aboutTimelineSectionEn} items={aboutTimelineEn} />
+  <div class="h-px bg-white/10 max-w-3xl mx-auto"></div>
+  <ValorsSection {...aboutValorsSectionEn} valors={aboutValoresEn} />
+  <BiciSection {...aboutBiciEn} />
+  <CtaSection {...aboutFinalCtaEn} />
+
+  <PersonSchema slot="head" />
+</BaseLayout>
