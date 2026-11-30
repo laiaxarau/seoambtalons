@@ -1,0 +1,19 @@
+---
+// Contact page in English — /en/contact
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactHero from "../../components/contact/ContactHero.astro";
+import ContactForm from "../../components/contact/ContactForm.astro";
+import ContactPageSchema from "../../components/seo/ContactPageSchema.astro";
+import { contactHeroEn, contactFormEn } from "../../data/en/contact";
+---
+
+<BaseLayout
+  lang="en"
+  title="Contact — Laia | SEO amb Talons"
+  description="Contact me to talk about your SEO project. Strategic consultancy for women entrepreneurs who want to grow on Google."
+  canonical="https://seoambtalons.cat/en/contact"
+>
+  <ContactPageSchema slot="head" />
+  <ContactHero {...contactHeroEn} />
+  <ContactForm {...contactFormEn} />
+</BaseLayout>
