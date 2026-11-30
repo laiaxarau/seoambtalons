@@ -1,11 +1,9 @@
 ---
-const currentPath = Astro.url.pathname;
-const normalized = currentPath.replace(/\/$/, "") || "/";
+interface Props {
+  locale: "ca" | "es" | "en";
+}
 
-const locale =
-  normalized.startsWith("/en") ? "en"
-  : normalized.startsWith("/es") ? "es"
-  : "ca";
+const { locale } = Astro.props;
 
 const year = new Date().getFullYear();
 

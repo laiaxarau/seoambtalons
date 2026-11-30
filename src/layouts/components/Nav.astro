@@ -1,14 +1,12 @@
 ---
 import { getActiveAlternates } from "../../config/i18n";
 
-const currentPath = Astro.url.pathname;
-const normalized = currentPath.replace(/\/$/, "") || "/";
+interface Props {
+  locale: "ca" | "es" | "en";
+  canonicalPath: string;
+}
 
-// Detectar locale
-const locale =
-  normalized.startsWith("/en") ? "en"
-  : normalized.startsWith("/es") ? "es"
-  : "ca";
+const { locale, canonicalPath } = Astro.props;
 
 // Contingut per locale
 const navData = {
@@ -46,18 +44,20 @@ const navData = {
 
 const { logoHref, links, cta, menuAriaLabel } = navData[locale];
 
-// Selector d'idioma — obtenim les alternates de la pàgina actual
-const alternates = getActiveAlternates(normalized) ?? [];
+// Selector d'idioma — usem canonicalPath (fiable en build estàtic)
+const alternates = getActiveAlternates(canonicalPath) ?? [];
 
-// Mapa locale → etiqueta i URL alternativa
 const localeLabels: Record<string, string> = { ca: "CA", es: "ES", en: "EN" };
-const localeOrder = ["ca", "es", "en"];
+const localeOrder = ["ca", "es", "en"] as const;
 
-// Si no hi ha alternates (p.ex. pàgines legals sense traducció), mostrem
-// únicament el locale actual sense links
 const switcherItems = localeOrder.map((loc) => {
   const alt = alternates.find((a) => a.locale === loc);
-  return { loc, label: localeLabels[loc], href: alt?.href ?? null, isCurrent: loc === locale };
+  return {
+    loc,
+    label: localeLabels[loc],
+    href: alt?.href ?? null,
+    isCurrent: loc === locale,
+  };
 });
 ---
 
@@ -77,8 +77,8 @@ const switcherItems = localeOrder.map((loc) => {
       links.map(({ label, href }) => {
         const isHome = href === "/" || href === "/es/" || href === "/en/";
         const isActive = isHome
-          ? normalized === href.replace(/\/$/, "") || normalized === href
-          : normalized.startsWith(href);
+          ? canonicalPath === href.replace(/\/$/, "") || canonicalPath === href
+          : canonicalPath.startsWith(href);
         return (
           <a
             href={href}
@@ -96,30 +96,28 @@ const switcherItems = localeOrder.map((loc) => {
 
   <!-- Selector idioma + hamburger -->
   <div class="flex items-center gap-5">
-    <!-- Selector d'idioma -->
+    <!-- Selector d'idioma (desktop) -->
     <div class="hidden lg:flex items-center gap-2 text-xs uppercase tracking-widest">
-      {
-        switcherItems.map(({ loc, label, href, isCurrent }, i) => (
-          <>
-            {isCurrent ? (
-              <span class="text-coral font-medium">{label}</span>
-            ) : href ? (
-              <a
-                href={href}
-                class="text-sand/50 hover:text-sand transition-colors duration-200"
-                hreflang={loc}
-              >
-                {label}
-              </a>
-            ) : (
-              <span class="text-sand/30">{label}</span>
-            )}
-            {i < switcherItems.length - 1 && (
-              <span class="text-white/15">·</span>
-            )}
-          </>
-        ))
-      }
+      {switcherItems.map(({ loc, label, href, isCurrent }, i) => (
+        <span class="flex items-center gap-2">
+          {isCurrent ? (
+            <span class="text-coral font-medium">{label}</span>
+          ) : href ? (
+            <a
+              href={href}
+              class="text-sand/50 hover:text-sand transition-colors duration-200"
+              hreflang={loc}
+            >
+              {label}
+            </a>
+          ) : (
+            <span class="text-sand/30">{label}</span>
+          )}
+          {i < switcherItems.length - 1 && (
+            <span class="text-white/15">·</span>
+          )}
+        </span>
+      ))}
     </div>
 
     <!-- Hamburger mòbil -->
@@ -163,28 +161,26 @@ const switcherItems = localeOrder.map((loc) => {
 
   <!-- Selector idioma mòbil -->
   <div class="flex items-center gap-3 text-xs uppercase tracking-widest mt-2">
-    {
-      switcherItems.map(({ loc, label, href, isCurrent }, i) => (
-        <>
-          {isCurrent ? (
-            <span class="text-coral font-medium">{label}</span>
-          ) : href ? (
-            <a
-              href={href}
-              class="text-sand/50 hover:text-sand transition-colors duration-200"
-              hreflang={loc}
-            >
-              {label}
-            </a>
-          ) : (
-            <span class="text-sand/30">{label}</span>
-          )}
-          {i < switcherItems.length - 1 && (
-            <span class="text-white/15">·</span>
-          )}
-        </>
-      ))
-    }
+    {switcherItems.map(({ loc, label, href, isCurrent }, i) => (
+      <span class="flex items-center gap-3">
+        {isCurrent ? (
+          <span class="text-coral font-medium">{label}</span>
+        ) : href ? (
+          <a
+            href={href}
+            class="text-sand/50 hover:text-sand transition-colors duration-200"
+            hreflang={loc}
+          >
+            {label}
+          </a>
+        ) : (
+          <span class="text-sand/30">{label}</span>
+        )}
+        {i < switcherItems.length - 1 && (
+          <span class="text-white/15">·</span>
+        )}
+      </span>
+    ))}
   </div>
 </div>
 
@@ -194,14 +190,12 @@ const switcherItems = localeOrder.map((loc) => {
   const nav = document.getElementById("nav");
   const lines = document.querySelectorAll(".hamburger-line");
 
-  // Menú mòbil
   toggle?.addEventListener("click", () => {
     const isOpen = menu?.classList.contains("translate-x-0");
 
     menu?.classList.toggle("translate-x-full", isOpen);
     menu?.classList.toggle("translate-x-0", !isOpen);
 
-    // Animació hamburger → X
     if (!isOpen) {
       lines[0]?.classList.add("rotate-45", "translate-y-2");
       lines[1]?.classList.add("opacity-0");
@@ -213,7 +207,6 @@ const switcherItems = localeOrder.map((loc) => {
     }
   });
 
-  // Fons nav en scroll
   window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
       nav?.classList.add(

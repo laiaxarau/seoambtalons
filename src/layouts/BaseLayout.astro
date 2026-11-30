@@ -23,6 +23,15 @@ const {
   ogImage = siteConfig.ogImage,
   lang = "ca",
 } = Astro.props;
+
+// Derivem locale de lang (fiable en build estàtic, a diferència de Astro.url)
+const locale = lang === "es" ? "es" : lang === "en" ? "en" : "ca";
+
+// Path per al selector d'idioma: preferim canonical (explícit a cada pàgina)
+// perquè Astro.url.pathname no és fiable en builds estàtics de Vercel
+const canonicalPath = canonical
+  ? new URL(canonical).pathname.replace(/\/$/, "") || "/"
+  : "/";
 ---
 
 <!doctype html>
@@ -46,12 +55,12 @@ const {
         style="display:none;visibility:hidden"></iframe></noscript
     >
     <!-- End Google Tag Manager (noscript) -->
-    <Nav />
+    <Nav locale={locale} canonicalPath={canonicalPath} />
     <main>
       <slot />
     </main>
-    <Footer />
-    <CookieBanner />
+    <Footer locale={locale} />
+    <CookieBanner locale={locale} />
     <!-- Botó flotant cookies -->
     <!-- <button
   onclick="window.dispatchEvent(new CustomEvent('open-cookies'))"
