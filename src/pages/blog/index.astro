@@ -20,7 +20,11 @@ const posts: Post[] = await sanity.fetch(`
 // const posts = sortPostsByDate(await getCollection("blog"));
 ---
 
-<BaseLayout title={blogPage.metaTitle} description={blogPage.metaDescription}>
+<BaseLayout
+  title={blogPage.metaTitle}
+  description={blogPage.metaDescription}
+  canonical="https://seoambtalons.cat/blog"
+>
   <section class="px-8 lg:px-16 py-24 lg:py-32">
     <div class="max-w-7xl mx-auto">
       <!-- Capçalera -->
