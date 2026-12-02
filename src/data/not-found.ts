@@ -1,5 +1,5 @@
 export const notFoundPage = {
-  pageTitle: "Pròximament — SEO amb Talons",
+  pageTitle: "Pròximament — Laia Xarau | Consultora SEO",
   eyebrow: "En construcció",
   code: "404",
   titleLines: ["Aquesta pàgina", "arriba"],
