@@ -1,8 +1,8 @@
 export const blogPage = {
-  metaTitle: "Blog - SEO amb Talons",
+  metaTitle: "Blog de SEO per a emprenedores | Laia Xarau",
   metaDescription:
     "Articles i tutorials sobre SEO, posicionament web i estratègies digitals per a dones emprenedores.",
-  title: "Blog SEO amb Talons",
+  title: "Blog de SEO",
   subtitle:
     "Articles, tutorials i estratègies per posicionar el teu negoci a Google sense perdre el teu estil.",
 };
