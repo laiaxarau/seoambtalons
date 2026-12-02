@@ -1,7 +1,6 @@
 // @ts-check
 
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import partytown from "@astrojs/partytown"; // per GA sense bloquejar render
 import react from "@astrojs/react";
@@ -16,7 +15,6 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     mdx(),
-    sitemap(),
     partytown({ config: { forward: ["dataLayer.push"], debug: false } }),
     react(),
   ],
