@@ -14,6 +14,9 @@ const staticPages = [
   { url: "/treballa-amb-mi", priority: "0.9", changefreq: "monthly" },
   { url: "/contacte", priority: "0.7", changefreq: "yearly" },
   { url: "/blog", priority: "0.8", changefreq: "weekly" },
+  { url: "/avis-legal", priority: "0.2", changefreq: "yearly" },
+  { url: "/politica-privacitat", priority: "0.2", changefreq: "yearly" },
+  { url: "/politica-de-cookies", priority: "0.2", changefreq: "yearly" },
   // EN
   { url: "/en", priority: "0.8", changefreq: "weekly" },
   { url: "/en/about", priority: "0.7", changefreq: "monthly" },
